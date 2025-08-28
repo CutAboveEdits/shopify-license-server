@@ -1,0 +1,24 @@
+<%- include('_layout', { admin:true, body: `
+  <div class="flex between">
+    <h2>Licenses</h2>
+    <a class="btn" href="/admin/licenses/new">+ New</a>
+  </div>
+  <table>
+    <thead><tr><th>Key</th><th>Status</th><th>Domain</th><th>Resets</th><th>Actions</th></tr></thead>
+    <tbody>
+      ${licenses.map(l => `
+        <tr>
+          <td><code>${l.license_key}</code></td>
+          <td>${l.status}</td>
+          <td>${l.assigned_domain || '-'}</td>
+          <td>${l.resets_used}</td>
+          <td>
+            <a href="/admin/licenses/${l.id}">Edit</a>
+            <form action="/admin/licenses/${l.id}/reset" method="post" style="display:inline"><button>Reset</button></form>
+            <form action="/admin/licenses/${l.id}/revoke" method="post" style="display:inline"><button>Revoke</button></form>
+          </td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+` }) %>

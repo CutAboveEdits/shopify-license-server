@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: shopify-license-server
+    env: node
+    plan: free
+    branch: main
+    buildCommand: "npm ci && npm run build"
+    startCommand: "npm start"
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@yourbrand.com
+      - key: ADMIN_PASSWORD
+        value: change-me
+      - key: CORS_ALLOW_ORIGIN
+        value: "*"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: license-db
+          property: connectionString
+      - key: PGSSLMODE
+        value: require
+    healthCheckPath: /api/health
+
+databases:
+  - name: license-db
+    plan: free

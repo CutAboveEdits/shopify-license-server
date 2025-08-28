@@ -1,0 +1,17 @@
+<%- include('_layout', { admin:true, body: `
+  <h2>Dashboard</h2>
+  <div class="grid">
+    <div class="card"><div class="num">${stats.total}</div><div>Total</div></div>
+    <div class="card"><div class="num">${stats.active}</div><div>Active</div></div>
+    <div class="card"><div class="num">${stats.unused}</div><div>Unused</div></div>
+    <div class="card"><div class="num">${stats.revoked}</div><div>Revoked</div></div>
+  </div>
+
+  <h3>Current Settings</h3>
+  <ul>
+    <li>Grace Days: <strong>${settings.grace_days}</strong></li>
+    <li>Max Resets: <strong>${settings.max_resets}</strong></li>
+    <li>ATC Block: <strong>${settings.atc_block ? 'On' : 'Off'}</strong></li>
+    <li>Watermark: <strong>${settings.watermark_text}</strong></li>
+  </ul>
+` }) %>
